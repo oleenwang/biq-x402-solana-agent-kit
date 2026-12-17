@@ -1,5 +1,7 @@
 # biq-x402-solana-agent-kit
 
+**Static showcase (GitHub Pages, offline fixtures):** <https://oleenwang.github.io/biq-x402-solana-agent-kit/> — the recorded real paid call, the three actions and clearly labelled offline example output on one self-contained page.
+
 **A real [Solana Agent Kit](https://github.com/sendaifun/solana-agent-kit) plugin that lets a Solana agent buy Blockchain IQ crypto research per call over [x402 v2](https://www.x402.org/), paid in USDC on Base.**
 
 Built for the **Blockchain IQ Happy Holidays Build Contest — Solana Agent Kit slot**. Public repo: <https://github.com/oleenwang/biq-x402-solana-agent-kit>. License: MIT.
