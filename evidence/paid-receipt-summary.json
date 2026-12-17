@@ -1,0 +1,31 @@
+{
+  "txHash": "0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde",
+  "basescan": "https://basescan.org/tx/0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde",
+  "chainId": 8453,
+  "status": 1,
+  "blockNumber": 71514382,
+  "method": "transferWithAuthorization (EIP-3009)",
+  "txTo": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "txValue": "0",
+  "gasUsed": "86218",
+  "usdcTransferLogs": [
+    {
+      "from": "0x7d3142475b7f1e59908f44990267ba06abeb7b8d",
+      "to": "0x617da9383fba67e86137bc4924b8b7e400fb7c9e",
+      "valueAtomic": "10000",
+      "valueUsdc": "0.010000",
+      "logIndex": 3
+    }
+  ],
+  "checks": {
+    "receiptStatusIs1": true,
+    "txToIsBaseUsdc": true,
+    "exactlyOneUsdcTransferLog": true,
+    "transferFromIsMainWallet": true,
+    "transferToIsBiqPayTo": true,
+    "transferValueIs10000Atomic": true,
+    "matchingTransferFound": true,
+    "txValueIsZero": true
+  },
+  "allPassed": true
+}

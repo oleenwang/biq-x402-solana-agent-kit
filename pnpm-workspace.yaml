@@ -1,0 +1,8 @@
+# Optional native add-ons pulled in by Solana/web3 transitive dependencies.
+# This plugin's tests, demo and client do not need their install scripts, so
+# they are explicitly denied here (pnpm 11 `allowBuilds`): installs run no
+# dependency build scripts, stay deterministic and finish with exit code 0.
+allowBuilds:
+  bigint-buffer: false
+  bufferutil: false
+  utf-8-validate: false

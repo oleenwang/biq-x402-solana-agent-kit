@@ -1,0 +1,28 @@
+OFFLINE DEMO - localhost mock seller, throwaway key, synthetic settlement hashes. No real payment, no USDC.
+Mock seller: http://127.0.0.1:55592   payer (throwaway): 0x78A33Da31449B2E5D040A2471119ab0dE8627919
+
+SolanaAgentKit.use(plugin) registered 3 actions and 3 methods.
+
+[market brief  $0.01] executeAction(BIQ_MARKET_BRIEF, {})
+  requests: 2 (unpaid 402 -> signed retry /brief); signed authorization value=10000 atomic USDC
+  result: status=success resource=brief price=$0.01 listPriceAtomic=10000
+  receipt: tx=0xabababababababababababababababababababababababababababababababab network=eip155:8453 success=true httpStatus=200
+  data: source=Blockchain IQ coins=4 events=2 flags=1
+
+[event risk    $0.05] executeAction(BIQ_EVENT_RISK, {"days":3,"minImportance":2})
+  requests: 2 (unpaid 402 -> signed retry /event-risk?days=3&minImportance=2); signed authorization value=50000 atomic USDC
+  result: status=success resource=event-risk price=$0.05 listPriceAtomic=50000
+  receipt: tx=0xabababababababababababababababababababababababababababababababab network=eip155:8453 success=true httpStatus=200
+  data: source=Blockchain IQ days=7 events=2 firm=true
+
+[stablecoins  $0.02] executeAction(BIQ_STABLECOIN_SUPPLY, {})
+  requests: 2 (unpaid 402 -> signed retry /stablecoins); signed authorization value=20000 atomic USDC
+  result: status=success resource=stablecoins price=$0.02 listPriceAtomic=20000
+  receipt: tx=0xabababababababababababababababababababababababababababababababab network=eip155:8453 success=true httpStatus=200
+  data: source=Blockchain IQ rows=2 first=base/USDC supply=4404196677.184259 paused=false
+
+No-key guard: status=error code=BIQ_CONFIG_ERROR message="BIQ_PRIVATE_KEY is missing or malformed. Set it to a 0x-prefixed 32-byte EVM private key f..."
+  new requests made: 0 (must be 0); nothing was paid.
+
+Offline demo OK: 3/3 paid actions succeeded through the real SolanaAgentKit runtime against a localhost mock seller. No real USDC moved.
+Prices used (from pinned specs): brief=$0.01, stablecoins=$0.02, event-risk=$0.05. Mock total would be $0.08 if it were real; it is not.

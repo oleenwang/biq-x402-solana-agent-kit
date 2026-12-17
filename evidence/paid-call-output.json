@@ -1,0 +1,91 @@
+{
+  "status": "success",
+  "resource": "brief",
+  "priceUsd": "$0.01",
+  "listPriceAtomic": "10000",
+  "data": {
+    "source": "Blockchain IQ",
+    "disclaimer": "Market data and analysis, not investment advice.",
+    "terms": "https://www.blockchainiq.co/terms",
+    "flagCount": 1,
+    "eventCount": 3,
+    "data": {
+      "asOf": "2026-12-17T07:40:51.008Z",
+      "coins": [
+        {
+          "coinId": "bitcoin",
+          "symbol": "btc",
+          "price": 45194.475000000006,
+          "change24h": 1.911962330357575,
+          "change7d": -7.396220757470539,
+          "change30d": -30.52057339350457,
+          "marketCapRank": 1,
+          "priceSource": "biq"
+        },
+        {
+          "coinId": "ethereum",
+          "symbol": "eth",
+          "price": 1407.1399999999999,
+          "change24h": 1.0857546376488392,
+          "change7d": -5.281195137367279,
+          "change30d": -22.932396077678142,
+          "marketCapRank": 3,
+          "priceSource": "biq"
+        },
+        {
+          "coinId": "solana",
+          "symbol": "sol",
+          "price": 56.205,
+          "change24h": 1.664104187392601,
+          "change7d": -7.775225185327727,
+          "change30d": -24.46721127507201,
+          "marketCapRank": 7,
+          "priceSource": "biq"
+        },
+        {
+          "coinId": "ripple",
+          "symbol": "xrp",
+          "price": 0.75605,
+          "change24h": 2.4180438905445634,
+          "change7d": -7.425575303124454,
+          "change30d": -23.034247283901355,
+          "marketCapRank": 6,
+          "priceSource": "biq"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-17",
+          "time": "13:25",
+          "title": "Cronos Proposal 38 vote closes (CRO reserve burn, end of minting)",
+          "category": "Crypto",
+          "importance": 2
+        },
+        {
+          "date": "2026-12-17",
+          "time": null,
+          "title": "ECB rate decision",
+          "category": "Monetary",
+          "importance": 3
+        },
+        {
+          "date": "2026-12-18",
+          "time": null,
+          "title": "Bank of Japan rate decision",
+          "category": "Monetary",
+          "importance": 3
+        }
+      ],
+      "flags": [
+        "2 high-importance events in the next 48h: ECB rate decision (2026-12-17); Bank of Japan rate decision (2026-12-18)"
+      ]
+    }
+  },
+  "receipt": {
+    "transaction": "0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde",
+    "network": "eip155:8453",
+    "success": true,
+    "payer": "0x7D3142475b7f1E59908f44990267bA06aBEB7B8D",
+    "httpStatus": 200
+  }
+}

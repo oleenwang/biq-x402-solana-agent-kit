@@ -1,0 +1,25 @@
+Free x402 probe - Blockchain IQ catalog (unpaid GETs only; no wallet, no key, no USDC)
+Base URL: https://www.blockchainiq.co/api/x402/v1
+
+GET https://www.blockchainiq.co/api/x402/v1/brief
+  HTTP 402  x402Version=2  accepts=3 rail(s): eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:137
+  Base rail  scheme=exact  network=eip155:8453  amount=10000 atomic ($0.01)
+             asset=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+             payTo=0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e
+  OK: /brief still asks 10000 atomic USDC ($0.01) on exact Base rail to BIQ payTo. No payment was made.
+
+GET https://www.blockchainiq.co/api/x402/v1/stablecoins
+  HTTP 402  x402Version=2  accepts=3 rail(s): eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:137
+  Base rail  scheme=exact  network=eip155:8453  amount=20000 atomic ($0.02)
+             asset=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+             payTo=0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e
+  OK: /stablecoins still asks 20000 atomic USDC ($0.02) on exact Base rail to BIQ payTo. No payment was made.
+
+GET https://www.blockchainiq.co/api/x402/v1/event-risk
+  HTTP 402  x402Version=2  accepts=3 rail(s): eip155:8453, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:137
+  Base rail  scheme=exact  network=eip155:8453  amount=50000 atomic ($0.05)
+             asset=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
+             payTo=0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e
+  OK: /event-risk still asks 50000 atomic USDC ($0.05) on exact Base rail to BIQ payTo. No payment was made.
+
+Summary: 3/3 resources returned live HTTP 402 x402 v2 challenges matching the pinned exact/Base/USDC/payTo rail and prices. No payment was made.
