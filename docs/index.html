@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Static offline showcase of biq-x402-solana-agent-kit: a Solana Agent Kit plugin that buys Blockchain IQ crypto research per call over x402 v2, paid in USDC on Base. Shows the one real paid call, clearly labelled offline fixtures and the plugin API.">
+<title>biq-x402-solana-agent-kit — static showcase (offline fixtures)</title>
+<style>
+  :root {
+    --bg: #f4f5f1;
+    --panel: #ffffff;
+    --ink: #14201c;
+    --muted: #52615b;
+    --line: #d8ded8;
+    --green: #0d6b4f;
+    --green-soft: #e6f2ec;
+    --amber: #8a5300;
+    --amber-soft: #fbf1dc;
+    --code-bg: #101a17;
+    --code-ink: #e5f0ea;
+    --link: #0a5e8a;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.58; font-size: 16px; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code { font-family: var(--mono); font-size: 0.9em; }
+  p code, li code, td code { background: #e9ede8; padding: 0.08em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; }
+  .skip:focus { left: 12px; z-index: 10; }
+
+  header.hero { background: linear-gradient(180deg, #0f1f1a 0%, #153229 100%); color: #f2f7f3; padding: 30px 0 42px; border-bottom: 5px solid #d7a847; }
+  .banner { background: var(--amber-soft); color: #3c2a08; border: 1px solid #e5c47d; border-radius: 10px; padding: 12px 16px; font-size: 0.94rem; margin-bottom: 30px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.76rem; font-weight: 700; color: #b9d9cb; margin: 0 0 10px; }
+  h1 { font-family: var(--mono); font-size: clamp(1.75rem, 4.6vw, 2.9rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .lede { font-size: clamp(1.04rem, 2.1vw, 1.22rem); max-width: 820px; margin: 0 0 20px; color: #e2eee8; }
+  .lede a { color: #a9e2cd; }
+  .pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(200, 232, 217, 0.4); border-radius: 999px; padding: 4px 11px; color: #e7f4ed; background: rgba(255, 255, 255, 0.05); }
+
+  main { padding: 34px 0 10px; }
+  section { margin: 0 0 38px; }
+  h2 { font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.25; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h3 { font-size: 1.02rem; margin: 0 0 8px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+  .dot.real { background: #159368; box-shadow: 0 0 0 4px #d5eee3; }
+  .dot.off { background: #d18a16; box-shadow: 0 0 0 4px #f5e6c6; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(20, 32, 28, 0.04); min-width: 0; }
+  .grid { display: grid; gap: 16px; }
+  .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kicker { font-size: 0.79rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); margin: 0 0 9px; }
+  .kicker code { background: transparent; padding: 0; color: inherit; }
+  .fine { font-size: 0.86rem; color: var(--muted); margin: 10px 0 0; }
+  .note { font-size: 0.92rem; background: #fff8e8; border-left: 4px solid #d7a847; border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 16px 0 0; }
+  .tx { font-family: var(--mono); font-size: 0.88rem; margin: 10px 0 0; overflow-wrap: anywhere; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 0.92rem; }
+  .table-scroll { overflow-x: auto; border-radius: 14px; }
+  th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #e9efea; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.045em; color: #33473f; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child code { white-space: nowrap; background: #e6f2ec; color: #0a4f3b; font-weight: 600; }
+  table.kv { border: 0; font-size: 0.89rem; margin-top: 12px; background: transparent; }
+  table.kv th { width: 31%; background: transparent; text-transform: none; letter-spacing: 0; font-size: 0.82rem; color: var(--muted); font-weight: 600; padding: 6px 10px 6px 0; border-bottom: 1px solid #edf0ec; }
+  table.kv td { padding: 6px 0; border-bottom: 1px solid #edf0ec; overflow-wrap: anywhere; }
+  table.kv tr:last-child td, table.kv tr:last-child th { border-bottom: 0; }
+
+  pre { background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 15px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; margin: 0 0 4px; tab-size: 2; }
+  pre code { background: transparent; padding: 0; font-size: 1em; overflow-wrap: normal; }
+  .code-card { display: flex; flex-direction: column; }
+  .code-card pre { flex: 0 0 auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #actions td:nth-child(3), #actions td:nth-child(4) { white-space: nowrap; }
+  .code-label { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7b4a04; background: var(--amber-soft); border: 1px solid #e5c47d; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; align-self: flex-start; }
+  .code-label.real { color: #0a4f3b; background: var(--green-soft); border-color: #b9dfcf; }
+
+  ul.checks { padding-left: 1.15em; margin: 10px 0 0; }
+  ul.checks li { margin: 7px 0; }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 4px 0 0; }
+  .steps li { counter-increment: step; position: relative; padding-left: 36px; margin: 0 0 11px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+  .warn { font-size: 0.9rem; background: #fff1ef; border-left: 4px solid #c4533f; border-radius: 0 10px 10px 0; padding: 11px 15px; margin-top: 12px; }
+  .two-col-list { columns: 2; column-gap: 26px; padding-left: 1.15em; margin: 8px 0 0; }
+  .two-col-list li { break-inside: avoid; margin: 0 0 7px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 24px 0 34px; color: var(--muted); font-size: 0.86rem; }
+  footer p { margin: 0 0 8px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; }
+  @media (max-width: 820px) {
+    .grid.two { grid-template-columns: 1fr; }
+    .two-col-list { columns: 1; }
+    header.hero { padding: 22px 0 30px; }
+    .card { padding: 17px 16px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.hero { background: #fff; color: #111; border-bottom: 2px solid #999; }
+    .banner { border-color: #888; }
+    .eyebrow, .lede, .pills li { color: #222; }
+    .card, table, pre { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="banner" role="note"><strong>Static offline showcase.</strong> This page has no scripts, no wallet connection and no external assets, and it makes no request to Blockchain IQ. Every figure below is either the recorded 2026-12-17 paid call or explicitly labelled offline fixture data.</div>
+    <p class="eyebrow">Blockchain IQ Happy Holidays Build Contest &middot; Solana Agent Kit slot</p>
+    <h1>biq-x402-solana-agent-kit</h1>
+    <p class="lede">A real <a href="https://github.com/sendaifun/solana-agent-kit">Solana Agent Kit</a> plugin that lets a Solana agent buy Blockchain IQ crypto research <strong>per call over x402 v2</strong> &mdash; paid in <strong>USDC on Base</strong>, with one settled real paid call as evidence.</p>
+    <ul class="pills" aria-label="Key facts">
+      <li>MIT license</li>
+      <li>3 SAK actions &middot; 3 methods</li>
+      <li>35 offline tests</li>
+      <li>solana-agent-kit@2.0.10</li>
+      <li>Node &ge; 22.18 &middot; pnpm 11</li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="real-paid-call" aria-labelledby="real-h">
+    <h2 id="real-h"><span class="dot real" aria-hidden="true"></span>One real paid call, settled on Base mainnet</h2>
+    <div class="grid two">
+      <div class="card">
+        <p class="kicker">Recorded 2026-12-17 &middot; <code>GET /brief</code> &middot; $0.01 USDC</p>
+        <p>One run of <code>node scripts/paid-call.ts brief</code> went through the registered plugin and <code>executeAction(BIQ_MARKET_BRIEF, {})</code>: unpaid GET &rarr; HTTP 402 challenge &rarr; local EIP-3009 authorization &rarr; signed retry &rarr; HTTP 200 with a <code>PAYMENT-RESPONSE</code> receipt.</p>
+        <table class="kv">
+          <tbody>
+            <tr><th scope="row">Transaction</th><td><a href="https://basescan.org/tx/0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde">0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde</a> <span aria-hidden="true">&#8599;</span></td></tr>
+            <tr><th scope="row">Chain / status</th><td>Base mainnet, chain id 8453 (<code>eip155:8453</code>) &middot; receipt <code>status = 1</code></td></tr>
+            <tr><th scope="row">Block</th><td><code>71514382</code></td></tr>
+            <tr><th scope="row">Amount</th><td><code>10000</code> atomic USDC = <strong>0.010000 USDC</strong> (one transfer log, EIP-3009 <code>transferWithAuthorization</code>)</td></tr>
+            <tr><th scope="row">Payer</th><td><code>0x7D3142475b7f1E59908f44990267bA06aBEB7B8D</code> &mdash; the main wallet; its signature authorizes the transfer</td></tr>
+            <tr><th scope="row">Payee</th><td><code>0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e</code> &mdash; Blockchain IQ <code>payTo</code></td></tr>
+            <tr><th scope="row">Asset contract</th><td><code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code> &mdash; USDC on Base</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card code-card">
+        <span class="code-label real">Recorded real receipt &middot; excerpt</span>
+        <pre><code>{
+  "status": "success",
+  "resource": "brief",
+  "priceUsd": "$0.01",
+  "listPriceAtomic": "10000",
+  "receipt": {
+    "transaction": "0x6aef…efde",
+    "network": "eip155:8453",
+    "success": true,
+    "payer": "0x7D31…B7B8D",
+    "httpStatus": 200
+  }
+}</code></pre>
+        <p class="fine">The facilitator/relayer submits the gasless authorization; the USDC <code>Transfer</code> log's <code>from</code> is the payer. Full public body and receipt: <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/evidence/paid-call-output.json">evidence/paid-call-output.json</a>; independent Base RPC checks: <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/evidence/paid-receipt-summary.json">paid-receipt-summary.json</a> (<code>allPassed: true</code>).</p>
+      </div>
+    </div>
+    <p class="note"><strong>Scope, stated plainly:</strong> only <code>/brief</code> has a real settled paid call. <code>/stablecoins</code> and <code>/event-risk</code> were verified with free live 402 probes (unpaid GETs) and offline mock tests; this repository has <strong>not</strong> settled real payments for those two resources. No other on-chain transaction is claimed here.</p>
+  </section>
+
+  <section id="actions" aria-labelledby="actions-h">
+    <h2 id="actions-h">The plugin adds three actions and three matching methods</h2>
+    <p>After <code>new SolanaAgentKit(wallet, rpcUrl, {}).use(BiqResearchPlugin)</code>, SAK's <code>executeAction()</code> can run the three actions below. Each one calls the same pinned resource path, checks the returned JSON against an output schema, and returns the data plus a settlement receipt. The model chooses <em>whether</em> to buy; it cannot choose the host, amount or recipient.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">SAK action name</th><th scope="col">Method on <code>agent.methods</code></th><th scope="col">Resource</th><th scope="col">Price on Base</th><th scope="col">Inputs (Zod-validated)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>BIQ_MARKET_BRIEF</code></td><td><code>biqMarketBrief()</code></td><td><code>GET /brief</code></td><td><strong>$0.01</strong> &middot; 10000 atomic</td><td>none</td></tr>
+          <tr><td><code>BIQ_STABLECOIN_SUPPLY</code></td><td><code>biqStablecoinSupply()</code></td><td><code>GET /stablecoins</code></td><td><strong>$0.02</strong> &middot; 20000 atomic</td><td>none</td></tr>
+          <tr><td><code>BIQ_EVENT_RISK</code></td><td><code>biqEventRisk({ days?, minImportance? })</code></td><td><code>GET /event-risk</code></td><td><strong>$0.05</strong> &middot; 50000 atomic</td><td><code>days</code> 1&ndash;90 (default 7); <code>minImportance</code> 1, 2 or 3 (default 1); unknown keys rejected</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">The live catalog is at <a href="https://www.blockchainiq.co/api/x402/v1">blockchainiq.co/api/x402/v1</a>. The live 402 challenge advertises Base, Solana and Polygon rails; this plugin deliberately registers and pays on the <strong>Base rail only</strong> and filters out all other rails before signing. It needs Base USDC, not SOL, and does not sign Solana transactions.</p>
+  </section>
+
+  <section id="offline-demo" aria-labelledby="offline-h">
+    <h2 id="offline-h"><span class="dot off" aria-hidden="true"></span>Offline demo: real runtime, mock seller, fixture data</h2>
+    <div class="grid two">
+      <div class="card">
+        <p class="kicker"><code>pnpm demo</code> &middot; free &middot; offline &middot; localhost only</p>
+        <p>The script starts a <strong>localhost mock seller</strong>, generates a throwaway random key that is never funded, creates a real <code>SolanaAgentKit</code> instance, registers the plugin with <code>.use()</code>, and calls <code>executeAction()</code> for all three actions.</p>
+        <ul class="checks">
+          <li><strong>Exercised for real:</strong> SAK plugin registration and <code>executeAction</code>; x402 v2 wire messages; local EIP-3009 signing; guardrail filtering for Base, USDC, payee allowlist and pinned amount.</li>
+          <li><strong>Expressly not real:</strong> the seller is a local mock; the response bodies are <strong>offline fixtures</strong>, not live market data; receipts use a synthetic mock transaction hash that is not on-chain. The demo makes no internet request and moves no USDC.</li>
+          <li><strong>No-key guard:</strong> a second agent with no key fails with <code>BIQ_CONFIG_ERROR</code> before any HTTP request &mdash; <code>0</code> requests made, nothing paid.</li>
+        </ul>
+      </div>
+      <div class="card code-card">
+        <span class="code-label">Offline fixture output &middot; excerpt</span>
+        <pre><code>OFFLINE DEMO - localhost mock seller, throwaway key,
+synthetic settlement hashes. No real payment, no USDC.
+
+SolanaAgentKit.use(plugin) registered 3 actions and 3 methods.
+
+[market brief  $0.01] executeAction(BIQ_MARKET_BRIEF, {})
+  requests: 2 (unpaid 402 -> signed retry /brief);
+            signed authorization value=10000 atomic USDC
+  result: status=success resource=brief price=$0.01
+  receipt: tx=0xabab…abab network=eip155:8453 success=true
+  data: source=Blockchain IQ coins=4 events=2 flags=1
+
+No-key guard: status=error code=BIQ_CONFIG_ERROR
+  new requests made: 0 (must be 0); nothing was paid.</code></pre>
+        <p class="fine">Full output: <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/evidence/offline-demo-output.txt">evidence/offline-demo-output.txt</a>. The shortened synthetic placeholder hash <code>0xabab&hellip;abab</code> exists only in mock wire messages; demo prices brief $0.01, stablecoins $0.02 and event-risk $0.05 are pinned spec prices &mdash; a mock total of $0.08 <em>if</em> it were real, which it is not.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="use" aria-labelledby="use-h">
+    <h2 id="use-h">Register the plugin and call it</h2>
+    <div class="grid two">
+      <div class="card code-card">
+        <p class="kicker">TypeScript &middot; real public API</p>
+        <pre><code>import {
+  SolanaAgentKit, KeypairWallet, createVercelAITools,
+} from "solana-agent-kit";
+import { BiqResearchPlugin } from "./src/index.ts";
+// or "./dist/index.js" after pnpm build
+
+const wallet = new KeypairWallet(keypair, rpcUrl);
+const agent = new SolanaAgentKit(wallet, rpcUrl, {})
+  .use(BiqResearchPlugin);
+
+// Optional: expose the three actions as tool definitions
+const tools = createVercelAITools(agent, agent.actions);
+
+// Or call the registered methods directly
+const brief = await agent.methods.biqMarketBrief();
+console.log(brief.priceUsd, brief.data.data.coins);
+
+const events = await agent.methods.biqEventRisk({
+  days: 7, minImportance: 2,
+});
+const supply = await agent.methods.biqStablecoinSupply();</code></pre>
+        <p class="fine">A successful call returns <code>{ status: "success", resource, priceUsd, listPriceAtomic, data, receipt }</code>. A supplied <code>@x402/evm</code> <code>ClientEvmSigner</code> can be used instead of a raw key. The plugin is not published to npm; import it from the clone.</p>
+      </div>
+      <div class="card code-card">
+        <p class="kicker">From a clean clone</p>
+        <pre><code>git clone https://github.com/oleenwang/biq-x402-solana-agent-kit.git
+cd biq-x402-solana-agent-kit
+
+pnpm install --frozen-lockfile
+pnpm typecheck     # tsc --noEmit
+pnpm test          # 35 offline tests, no network
+pnpm build         # dist/*.js + *.d.ts
+pnpm demo          # offline localhost demo, no USDC
+pnpm probe         # free live 402 check, unpaid GETs only</code></pre>
+        <div class="warn" role="note"><strong>Only <code>pnpm paid</code> can spend real USDC.</strong> It needs a funded Base wallet key exported as <code>BIQ_PRIVATE_KEY</code> (or an injected signer in code) and defaults to a single <code>/brief</code> call for <strong>$0.01</strong>. Never commit a key or paste it into prompts. Tests, demo, probe and CI never invoke the paid script and configure no wallet secrets.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guardrails" aria-labelledby="guardrails-h">
+    <h2 id="guardrails-h">Guardrails and honest limits</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Enforced in code, before signing</h3>
+        <ul class="checks">
+          <li><strong>Pinned target:</strong> hard-coded paths and per-resource atomic prices (10000 / 20000 / 50000 USDC units); only <code>event-risk</code> accepts <code>days</code> and <code>minImportance</code>, validated with a strict Zod schema.</li>
+          <li><strong>Rail and payee checks:</strong> only <code>exact</code> &middot; <code>eip155:8453</code> &middot; Base USDC &middot; allowlisted BIQ <code>payTo</code> &middot; pinned atomic amount is accepted. Anything else is refused with no signature and no paid retry.</li>
+          <li><strong>Per-call spend cap:</strong> <code>maxAmountPerPayment</code> defaults to <strong>$0.05</strong> and is checked before an authorization is signed.</li>
+          <li><strong>Key handling:</strong> a missing, blank or malformed key throws <code>BIQ_CONFIG_ERROR</code> before any request; the key value is never logged or included in errors.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limits you should know</h3>
+        <ul class="checks">
+          <li><strong>Per-call cap only</strong> &mdash; there is no cumulative or session budget. An agent that loops can pay repeatedly; use a dedicated low-balance wallet and enforce turn limits in your agent.</li>
+          <li><strong>Settlement can be irreversible:</strong> a malformed HTTP 200 body after payment is reported as <code>BIQ_OUTPUT_INVALID</code>, though USDC may already have settled. <code>success=false</code> in a receipt raises <code>BIQ_SETTLEMENT_FAILED</code>; non-2xx responses raise <code>BIQ_HTTP_ERROR</code>.</li>
+          <li><strong>Base rail only:</strong> no Solana or Polygon payment support in this plugin; no Solana transaction is signed.</li>
+          <li><strong>Not audited production software:</strong> this is an independent contest integration. The data is Blockchain IQ's, not investment advice, and the repository is not affiliated with or endorsed by Blockchain IQ or Solana Agent Kit beyond the public API and contest.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="tests" aria-labelledby="tests-h">
+    <h2 id="tests-h">Tests and continuous integration</h2>
+    <div class="card">
+      <p style="margin-top:0"><strong>35 offline tests pass</strong> (<code>pnpm test</code>, Node's built-in test runner) with no network access and no funded wallet. The suite covers:</p>
+      <ul class="two-col-list">
+        <li><strong>Payments (16 tests):</strong> pinned constants and prices; 402 &rarr; signed retry &rarr; 200; EIP-3009 authorization fields; rejection of wrong network, asset, payee, amount or scheme before signing; spend-cap edge cases; missing/malformed key with zero requests; receipt decoding and <code>success=false</code>.</li>
+        <li><strong>Probe (3 tests):</strong> free unpaid 402 checks and detection of changed amount, payee, asset, missing Base rail or non-402 status.</li>
+        <li><strong>Plugin and SAK integration (11 tests):</strong> real <code>solana-agent-kit@2.0.10</code> runtime &mdash; <code>.use()</code> registers 3 actions and 3 methods, duplicate use is idempotent, <code>executeAction</code> succeeds for all three actions, methods stay bound to their plugin instance, invalid inputs and altered challenges are refused.</li>
+        <li><strong>Hygiene (5 tests):</strong> no secret, key file or unexplained 32-byte hex in the repo; license and package metadata; CI workflow steps; README and paid-call evidence sanity.</li>
+      </ul>
+      <p class="fine">GitHub Actions (<code>.github/workflows/ci.yml</code>) runs on Node 22.18 and Node 24: frozen-lockfile install &rarr; typecheck &rarr; offline tests &rarr; build &rarr; offline demo. No repository secrets are configured and CI cannot make a real payment. The workflow passed on both Node versions for the paid-call evidence commit. <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/evidence/probe-402-output.txt">evidence/probe-402-output.txt</a> records the free live probe: 3/3 resources returned HTTP 402 x402 v2 challenges matching the pinned Base rail.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit">GitHub repository</a>
+      <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/README.md">README</a>
+      <a href="https://github.com/oleenwang/biq-x402-solana-agent-kit/blob/main/LICENSE">MIT license</a>
+      <a href="https://basescan.org/tx/0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde">Real paid call on Basescan</a>
+      <a href="https://www.blockchainiq.co/api/x402/v1">Blockchain IQ x402 catalog</a>
+      <a href="https://www.x402.org/">x402 protocol</a>
+    </div>
+    <p>Static page, last updated 2026-12-17. It is a summary only: the repository README and <code>evidence/</code> files are authoritative. Nothing on this page is live market data, and nothing here is investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>
