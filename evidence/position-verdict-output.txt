@@ -1,0 +1,55 @@
+OFFLINE POSITION-SIZING VERDICT - fixtures/samples.ts (synthetic sample values, NOT live quotes).
+No network, no key, no wallet, no USDC moved. A live run would buy /brief $0.01 + /event-risk $0.05 + /stablecoins $0.02 = $0.08 on Base.
+
+asset            SOL (coinId solana)
+verdict          TRIM  target 25% of max SOL allocation  (score -26.06, confidence 1.00)
+components       momentum -80.68  eventRisk +34.00  liquidity +23.14
+weights          momentum 0.50  eventRisk 0.25  liquidity 0.25
+asOf             brief 2026-12-17T08:00:00.000Z | event-risk 2026-12-17 (days 7) | stablecoins 2026-12-16
+
+evidence (16 citations, each resolved in the paid payload):
+  - brief.data.coins[1].change24h = -3.32
+      SOL moved -3.32% over 24h
+  - brief.data.coins[1].change7d = -14.19
+      SOL moved -14.19% over 7d
+  - brief.data.coins[1].change30d = -25.43
+      SOL moved -25.43% over 30d
+  - brief.data.coins[1].price = 53.98
+      SOL price in the paid brief: 53.98 USD
+  - brief.data.coins[1].marketCapRank = 7
+      SOL market-cap rank in the paid brief: 7
+  - brief.data.events[0].importance = 2
+      Event importance: 2
+  - brief.data.events[0].date = "2026-12-17"
+      Event date on the paid calendar
+  - brief.data.events[1].importance = 3
+      Event importance: 3
+  - brief.data.events[1].date = "2026-12-18"
+      Event date on the paid calendar
+  - event-risk.data.events[0].importance = 3
+      Event importance: 3
+  - event-risk.data.events[0].date = "2026-12-18"
+      Event date on the paid calendar
+  - event-risk.data.events[1].importance = 2
+      Event importance: 2
+  - event-risk.data.events[1].date = "2026-12-22"
+      Event date on the paid calendar
+  - stablecoins.data[0].supplyChange.d7 = -1642516.689717
+      USDC on base supply change over 7d: -1642516.689717
+  - stablecoins.data[0].totalSupply = 4404196677.184259
+      USDC on base total supply: 4404196677.184259
+  - stablecoins.data[0].paused = false
+      USDC on base contract paused: false
+
+risks (6 penalty items):
+  - [-8] brief.data.events[0].title: US retail sales
+  - [-20] brief.data.events[1].title: Bank of Japan rate decision
+  - [-20] event-risk.data.events[0].title: Consumer Price Index (CPI)
+  - [-8] event-risk.data.events[1].title: 2-year Treasury auction
+  - [-10] brief.data.flags[0]: 1 high-importance event in the next 48h: Bank of Japan rate decision (2026-12-18)
+  - [-25] stablecoins.data[0].blacklist.adds30d: USDC on base added 11 blacklist addresses in 30d
+
+data gaps        none
+
+grounding        OK - 22 citations resolved in the paid payloads; conclusion reproduced by recomputation
+disclaimer       Deterministic sizing aid derived only from the cited paid payloads; not investment advice, not an order and not a forecast. targetSizePct is a fraction of a maximum allocation you have already decided is acceptable for this asset.

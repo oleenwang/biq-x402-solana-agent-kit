@@ -34,8 +34,9 @@
   "scripts": {
     "probe": "node scripts/probe-402.ts",
     "demo": "node scripts/demo-offline.ts",
+    "verdict": "node scripts/position-verdict.ts",
     "paid": "node scripts/paid-call.ts",
-    "test": "node --test tests/payments.test.ts tests/probe.test.ts tests/plugin.test.ts tests/hygiene.test.ts tests/oracle.test.ts",
+    "test": "node --test tests/payments.test.ts tests/probe.test.ts tests/plugin.test.ts tests/hygiene.test.ts tests/oracle.test.ts tests/verdict.test.ts",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "oracle:verify": "node scripts/verify-oracle.ts"

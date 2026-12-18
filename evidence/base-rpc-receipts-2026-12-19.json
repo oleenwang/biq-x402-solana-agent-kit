@@ -1,0 +1,51 @@
+{
+  "checkedAtUtc": "2026-12-18T16:25:03Z",
+  "purpose": "Read-only independent re-check of the two real paid Base mainnet transactions cited in EVIDENCE.md. No key, no signature, no payment, no state change.",
+  "method": "eth_getTransactionReceipt + eth_getTransactionByHash over two public Base RPC endpoints (unauthenticated)",
+  "endpoints": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "endpointsAgreed": true,
+  "usdcContract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "transactions": {
+    "brief": {
+      "resource": "GET /brief through the SolanaAgentKit plugin (executeAction BIQ_MARKET_BRIEF)",
+      "listPriceUsd": "$0.01",
+      "txHash": "0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde",
+      "receiptStatus": "0x1",
+      "blockNumber": 71514382,
+      "txFromRelayer": "0x68a96f41ff1e9f2e7b591a931a4ad224e7c07863",
+      "txTo": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "txValueWei": "0",
+      "usdcTransferLogs": [
+        {
+          "from": "0x7d3142475b7f1e59908f44990267ba06abeb7b8d",
+          "to": "0x617da9383fba67e86137bc4924b8b7e400fb7c9e",
+          "valueAtomic": "10000",
+          "valueUsdc": "0.010000",
+          "logIndex": 3
+        }
+      ]
+    },
+    "oracle": {
+      "resource": "GET /oracle/price/cbBTC (Signed Oracle), paid directly",
+      "listPriceUsd": "$0.03",
+      "txHash": "0x9700195f10f1a635f08284131c3e293a721243f312fed519ba224c707793d51c",
+      "receiptStatus": "0x1",
+      "blockNumber": 71824658,
+      "txFromRelayer": "0x2a89407a98a0732b7fd578c4e156b7166540eb5a",
+      "txTo": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "txValueWei": "0",
+      "usdcTransferLogs": [
+        {
+          "from": "0x7d3142475b7f1e59908f44990267ba06abeb7b8d",
+          "to": "0x617da9383fba67e86137bc4924b8b7e400fb7c9e",
+          "valueAtomic": "30000",
+          "valueUsdc": "0.030000",
+          "logIndex": 11
+        }
+      ]
+    }
+  }
+}

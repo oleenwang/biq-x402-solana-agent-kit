@@ -9,5 +9,6 @@ export * from "./resources.ts";
 export * from "./payments.ts";
 export * from "./probe.ts";
 export * from "./biq-oracle.ts";
+export * from "./verdict.ts";
 export * from "./plugin.ts";
 export { BiqResearchPlugin as default } from "./plugin.ts";

@@ -38,6 +38,9 @@ jobs:
       - name: Offline tests (localhost mock seller, throwaway key; no network, no funded wallet)
         run: pnpm test
 
+      - name: Offline position-sizing verdict demo (bundled synthetic fixtures; no network, no key, no USDC)
+        run: pnpm verdict
+
       - name: Build library (dist/*.js + *.d.ts)
         run: pnpm build
 
