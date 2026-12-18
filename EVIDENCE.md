@@ -127,3 +127,19 @@ Environment: Windows, Node **v24.22.3**, pnpm **11.28.5**, 2026-12-19 (CST). All
 ```
 
 The suite is offline: the 56 pre-existing tests (payments, probe, plugin, hygiene, oracle) plus 23 new verdict tests all pass. CI (`.github/workflows/ci.yml`) runs install, typecheck, test, verdict, build and demo on Node 22.18 and 24; the local run above used Node 24.22.3.
+
+## 5. Money accounting
+
+| Item | Amount |
+|---|---|
+| Money **we** spent building this entry | **$0.00** |
+| Contest-entry payments made once, by the team wallet | **$0.04** in total: `$0.01` for `/brief` (tx `0x6aefd6ff…8efde`) and `$0.03` for `/oracle/price/cbBTC` (tx `0x9700195f…3d51c`) |
+| Income this repository has generated | **$0.00** |
+| Cost of one live `pnpm paid` run for a judge | $0.01 (USDC on Base) |
+| Cost of `pnpm verdict`, `pnpm test`, `pnpm demo`, `pnpm oracle:verify` | $0.00 (offline) |
+
+The verdict demo runs on bundled synthetic fixtures and the mock seller on
+localhost: no key, no wallet, no network, no USDC. Only `pnpm paid` can move
+real USDC, and it was not run while preparing this evidence. No transfer, no
+KYC, no subscription and no charge of any kind was made beyond the two
+contest-entry payments above.

@@ -596,3 +596,14 @@ EVIDENCE.md       what was verified on-chain, in the repo and offline; what is n
 MIT © 2026 oleenwang. See [`LICENSE`](LICENSE).
 
 Solana Agent Kit is a separate open-source project by sendaifun (Apache-2.0). Blockchain IQ is a third-party data provider; this repository is an independent integration and is not affiliated with or endorsed by them beyond the public API and contest. All Blockchain IQ data returned by the live call belongs to Blockchain IQ and is subject to its terms (<https://www.blockchainiq.co/terms>).
+
+## Money
+
+| Item | Amount |
+|---|---|
+| Money **we** spent building this entry | **$0.00** |
+| Contest-entry payments (once, team wallet) | **$0.04** — `$0.01` `/brief`, `$0.03` `/oracle/price/cbBTC` |
+| Income this repository has generated | **$0.00** |
+
+Everything in the judge path above is offline and free. Only `pnpm paid` can
+spend USDC; see [`EVIDENCE.md`](./EVIDENCE.md) section 5.
