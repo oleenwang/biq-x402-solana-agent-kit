@@ -28,11 +28,20 @@ function allowedPublicHashes(): Set<string> {
   const allowed = new Set<string>([
     `0x${"ab".repeat(32)}`, // fixtures/x402-wire.ts MOCK_TX (synthetic)
     "0xa3882486b33022b13418134cc5c02d6a7e0613ed86de8e31f36e86fab96edbed", // catalog example lastControlEvent.tx in fixtures/samples.ts
+    "0x9700195f10f1a635f08284131c3e293a721243f312fed519ba224c707793d51c", // real paid Signed Oracle call 2026-12-18 (/oracle/price/cbBTC, $0.03)
   ]);
   const paidEvidence = join(ROOT, "evidence", "paid-call-output.json");
   if (existsSync(paidEvidence)) {
     const tx = JSON.parse(readFileSync(paidEvidence, "utf8"))?.receipt?.transaction;
     if (typeof tx === "string" && /^0x[0-9a-fA-F]{64}$/.test(tx)) allowed.add(tx.toLowerCase());
+  }
+  // Public Signed Oracle digests: the report digest / feedId / metaHash of the captured
+  // oracle/price/cbBTC response and the daily-log root. These are signed *public* values
+  // (the whole point is that anyone can verify them), not secrets.
+  for (const name of ["price-cbbtc.json", "log-2026-12-18.json"]) {
+    const p = join(ROOT, "fixtures", "oracle", name);
+    if (!existsSync(p)) continue;
+    for (const m of readFileSync(p, "utf8").matchAll(/0x[0-9a-fA-F]{64}/g)) allowed.add(m[0].toLowerCase());
   }
   return allowed;
 }

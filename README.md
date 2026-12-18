@@ -10,6 +10,44 @@ Built for the **Blockchain IQ Happy Holidays Build Contest — Solana Agent Kit 
 
 ---
 
+## Judges' quickstart (5 minutes)
+
+| | |
+|---|---|
+| **Slot** | Solana Agent Kit |
+| **Repo** | <https://github.com/oleenwang/biq-x402-solana-agent-kit> (public, MIT) |
+| **Payout wallet (Base)** | `0x7D3142475b7f1E59908f44990267bA06aBEB7B8D` |
+| **Commitment** | The repository stays public for at least 90 days after payment. |
+
+```sh
+git clone https://github.com/oleenwang/biq-x402-solana-agent-kit && cd biq-x402-solana-agent-kit
+pnpm install --frozen-lockfile     # Node >= 22.18
+pnpm test                          # 56 offline tests: no network, no key, no USDC
+pnpm typecheck && pnpm build       # tsc --noEmit + emit dist/
+pnpm oracle:verify                 # ECDSA + ML-DSA-65 + SLH-DSA-SHA2-128f over a REAL capture -> VERIFIED
+export BIQ_PRIVATE_KEY=0x...       # your own funded Base wallet (USDC only; no ETH needed)
+pnpm paid                          # ONE real paid call: GET /brief, $0.01 USDC on Base
+```
+
+Expected `pnpm paid` output: `"status": "success"`, `"priceUsd": "$0.01"`, a settlement `receipt.transaction` hash on `eip155:8453` and your `payer` address. No key? `pnpm probe` still reads the live 402 challenges for free.
+
+**Real paid calls already settled on Base mainnet**
+
+| When | Resource | Price | Transaction |
+|---|---|---|---|
+| 2026-12-17 | `GET /brief` through the plugin (`pnpm paid`) | $0.01 | [`0x6aefd6ff…58efde`](https://basescan.org/tx/0x6aefd6ffbeea9e35d8f7cbc6434e73f3fc2c14227a8ee998c3e3b9e90d58efde) |
+| 2026-12-18 | `GET /oracle/price/cbBTC` — Signed Oracle | $0.03 | [`0x9700195f…793d51c`](https://basescan.org/tx/0x9700195f10f1a635f08284131c3e293a721243f312fed519ba224c707793d51c) |
+
+### How the judging criteria map to this repo
+
+| Criterion | Where to look |
+|---|---|
+| **Payment handling** (technical) | `src/payments.ts`: real x402 v2 flow — 402 challenge → EIP-3009 authorization signed locally → retry with `PAYMENT-SIGNATURE` → 200 + receipt. Per-call ceiling `$0.05`, `payTo` allowlist, exact network + USDC asset pin, and a per-resource **exact price pin** (`expectedAtomicAmount`) all enforced before signing. Tests: `tests/payments.test.ts`, `tests/plugin.test.ts`. Settled txs above. |
+| **Error handling** (technical) | non-2xx throws with status + body excerpt; `success=false` receipt throws; missing/malformed key throws before any request; over-cap, wrong-recipient, wrong-price challenges throw with nothing signed; a malformed 200 body becomes `BIQ_OUTPUT_INVALID` instead of a fake success. Tests: `tests/payments.test.ts`, `tests/plugin.test.ts`. |
+| **No secrets** (technical) | Nothing key-shaped is committed — `tests/hygiene.test.ts` scans every text file for tokens, private keys and unexplained 32-byte hex. `BIQ_PRIVATE_KEY` is read from the environment at call time only and never logged. |
+| **Tests** (technical) | `pnpm test` = 56 offline `node:test` tests (localhost mock seller, throwaway key, no USDC), including the **real `solana-agent-kit@2.0.10` runtime**. CI runs install, typecheck, test, build, offline demo on Node 22.18 and 24. |
+| **Creativity** | The **Signed Oracle** (below): pay $0.03 for a *signed claim*, verify it locally with ECDSA signer recovery + ML-DSA-65 + SLH-DSA-SHA2-128f + freshness + value==priceUsd, and refuse to hand the agent a number that does not verify. `src/biq-oracle.ts`, `pnpm oracle:verify`. |
+
 ## What this is
 
 Solana Agent Kit (SAK) gives an agent 60+ actions on Solana — swaps, perps, lending, token launches. This package plugs into that same runtime as a native SAK **Plugin**:
@@ -285,6 +323,47 @@ Secret handling in this repo is also checked automatically: [`tests/hygiene.test
 
 ---
 
+## Signed Oracle — a price the agent can verify
+
+The three actions above buy *data*. Blockchain IQ's **Signed Oracle** (`GET /oracle/price/{symbol}`, **$0.03 USDC on Base**) returns a price plus four signatures over the same 32-byte EIP-712 digest: one ECDSA secp256k1 signature and two post-quantum signatures (ML-DSA-65 and SLH-DSA-SHA2-128f). `src/biq-oracle.ts` (exported from the package root) verifies all of it locally — no key, no RPC, no trust in the transport:
+
+| Check | Verified with |
+|---|---|
+| Digest binding | `digest === pq.digest`, 32 bytes |
+| ECDSA secp256k1 | recover the signer over the digest (viem `recoverAddress`) and compare with the published `ecdsa.signer` and the report's own `signer` |
+| **ML-DSA-65** (FIPS 204) | `@noble/post-quantum` over the digest, context `"BIQ Oracle report v1"` |
+| **SLH-DSA-SHA2-128f** (FIPS 205) | same digest, same context; both must verify |
+| Freshness | `report.observedAt <= now < report.expiresAt` (optionally a tighter `maxAgeSeconds`) |
+| Price consistency | `report.value / 10**decimals === priceUsd`; chain 8453, network `base`, verifier and symbol pinned |
+
+```ts
+import { BiqResearchPlugin, biqOraclePrice, verifyBiqOracleReport, fetchBiqOracleKeys } from "biq-x402-solana-agent-kit";
+
+const keys = await fetchBiqOracleKeys();                  // free GET /oracle/keys
+const { verifiedPriceUsd, verification, response } = await biqOraclePrice("cbBTC", keys ? { keys } : {});
+// verifiedPriceUsd is only returned when ECDSA + ML-DSA-65 + SLH-DSA-SHA2-128f + freshness + price all pass;
+// otherwise biqOraclePrice throws and the agent gets an error, not a number.
+```
+
+`verifyBiqOracleDailyLog()` additionally verifies the free daily transparency log (`GET /oracle/log/{YYYY-MM-DD}`): the root is `SHA-256` over that UTC day's report digests, sorted and concatenated, signed by the same PQ keys with context `"BIQ Oracle daily log v1"`.
+
+```text
+$ pnpm oracle:verify
+Blockchain IQ Signed Oracle — offline verification (no network, no key, no USDC)
+scheme        biq-oracle-hybrid-v1
+symbol/feed   cbBTC / BIQ_PRICE_BASE:cbBTC/USD
+priceUsd      45173.29105
+digest        0xd0047a2be6ab024fd291c01e02799f14c66db7baeffdf035c32f08014f6569ea
+ECDSA signer  0x92AACe6225d11efCa7eCc47e247C588C8B4Ef681  matches published signer: true
+PQ ML-DSA-65            keyId 94a794cbfd6fe84ba08968de96f142c2  verified: true
+PQ SLH-DSA-SHA2-128f    keyId 9092bd7b14f0707ff3fd597a722a4850  verified: true
+freshness     fresh   value/10^decimals == priceUsd: true
+VERDICT       VERIFIED
+daily log     2026-12-18 count=1 rootMatches=true pq=true -> VERIFIED
+```
+
+`tests/oracle.test.ts` (21 offline tests) covers the real capture and the negative cases: tampered digest (ECDSA and both PQ checks fail), tampered `priceUsd`/`report.value`, expired/future report, wrong signer, wrong context, unknown `keyId`, flipped signature byte, dropped algorithm, wrong chain. The committed fixtures are a real paid capture (public signed values, not keys).
+
 ## Tests, typecheck, build and CI
 
 ```bash
@@ -296,6 +375,7 @@ pnpm demo        # offline end-to-end SAK demo against the localhost mock seller
 
 The offline suite (run by `pnpm test`) covers:
 
+- **Oracle verification** ([`tests/oracle.test.ts`](tests/oracle.test.ts), 21 tests): real captured report `0xd0047a2b…6569ea` verifies (ECDSA + ML-DSA-65 + SLH-DSA-SHA2-128f + freshness + price); negative cases for tampering, expiry, wrong signer/context/keyId/chain; daily-log root recomputation and PQ signatures.
 - **Payments** ([`tests/payments.test.ts`](tests/payments.test.ts)): pinned constants/prices; a 402→200 flow through a localhost mock seller that also advertises decoy Solana/Polygon rails (asserts the signed header is x402 v2, accepts exact Base USDC, amount, payTo, and authorization `from`/`to`/`value` match); lazy env reading; injected signer without env; missing/blank/malformed key errors with **zero fetch calls** and no key material echoed; path traversal/host injection rejected before any request; $0.050001 refused with nothing signed; exact $0.05 allowed by default and a custom lower ceiling refused; wrong scheme/network/asset/payTo/pinned-amount refused with one unpaid request and no signature; allowlist widening; HTTP 503 unpaid error; `success=false` receipt rejected; receipt-header decoding tolerances; JSON serialisability.
 - **Probe** ([`tests/probe.test.ts`](tests/probe.test.ts)): three resources confirmed against mock challenges; unpaid-only GETs; detects changed amount/payTo/asset, missing Base rail, non-402 response; rejects unknown resource ids.
 - **Plugin & SAK integration** ([`tests/plugin.test.ts`](tests/plugin.test.ts)): the **real `solana-agent-kit@2.0.10` runtime** — `.use(plugin)` registers the 3 actions/3 methods; duplicate use is idempotent; real `executeAction` success for all three actions with exact signed amounts and fixture equality; event-risk defaults/narrowing/strict rejection of extra keys before network; registered methods work and stay bound to their own plugin instance; no key → error status on all actions/methods with 0 requests; malformed 200 body → `BIQ_OUTPUT_INVALID`; output schemas accept catalog-shaped fixtures and reject wrong bodies; SAK's own `createVercelAITools` exposes 3 tools; a price-changed challenge ($0.04 for `/brief`) is refused before signing.
@@ -317,17 +397,21 @@ src/
   probe.ts        free unpaid probeBiqResource + isBiqResourceId
   plugin.ts       Action definitions (BIQ_MARKET_BRIEF / BIQ_STABLECOIN_SUPPLY / BIQ_EVENT_RISK), callBiqResource,
                   createBiqResearchPlugin, default BiqResearchPlugin
+  biq-oracle.ts   Signed Oracle verifier: ECDSA recovery + ML-DSA-65 + SLH-DSA-SHA2-128f + daily log root; biqOraclePrice()
   index.ts        public exports
 scripts/
   probe-402.ts    pnpm probe       (free live 402 check; no key)
   demo-offline.ts pnpm demo        (localhost mock seller + real SAK runtime; no internet/USDC)
   paid-call.ts    pnpm paid        (ONE real paid call; reads BIQ_PRIVATE_KEY from env only; optional $BIQ_PAID_OUTPUT_FILE)
+  verify-oracle.ts pnpm oracle:verify (offline verification of the real captured oracle report + daily log)
 fixtures/
+  oracle/         real captured signed oracle report, /oracle/keys and daily log (public signed values)
   samples.ts      synthetic offline sample bodies shaped like the catalog responses (not live quotes)
   x402-wire.ts    x402 v2 wire helpers for the mock seller (PAYMENT-REQUIRED / PAYMENT-RESPONSE base64 JSON)
   mock-seller.ts  localhost mock seller + request recorder (never verifies signatures, never contacts real services)
-tests/            node:test suites (payments, probe, plugin, hygiene) + support helpers
+tests/            node:test suites (payments, probe, plugin, hygiene, oracle) + support helpers
 evidence/
+  signed-oracle-verification-output.txt  pnpm oracle:verify output over the real capture
   probe-402-output.txt        live unpaid probe output (3/3 matched)
   offline-demo-output.txt     output of the offline SAK demo
   paid-call-output.json       public body + receipt of the real $0.01 paid call

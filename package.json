@@ -35,16 +35,18 @@
     "probe": "node scripts/probe-402.ts",
     "demo": "node scripts/demo-offline.ts",
     "paid": "node scripts/paid-call.ts",
-    "test": "node --test tests/payments.test.ts tests/probe.test.ts tests/plugin.test.ts tests/hygiene.test.ts",
+    "test": "node --test tests/payments.test.ts tests/probe.test.ts tests/plugin.test.ts tests/hygiene.test.ts tests/oracle.test.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "oracle:verify": "node scripts/verify-oracle.ts"
   },
   "dependencies": {
     "@x402/evm": "2.34.0",
     "@x402/fetch": "2.34.0",
     "solana-agent-kit": "2.0.10",
     "viem": "2.58.13",
-    "zod": "3.25.76"
+    "zod": "3.25.76",
+    "@noble/post-quantum": "0.8.0"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
